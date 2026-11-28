@@ -55,3 +55,28 @@ def damerau_levenshtein(a, b):
 
 def keyboard_distance(a, b):
     return distanta(a, b, True)
+
+CHIRILICE = {
+    "а": "a",
+    "е": "e",
+    "о": "o",
+    "р": "p",
+    "с": "c",
+    "х": "x",
+    "і": "i"
+}
+
+def normalizare_chirilica(text):
+    rezultat = ""
+
+    for litera in text:
+        rezultat += CHIRILICE.get(litera, litera)
+
+    return rezultat
+
+
+def homograph_distance(a, b):
+    a = normalizare_chirilica(a)
+    b = normalizare_chirilica(b)
+
+    return keyboard_distance(a, b)
